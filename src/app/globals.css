@@ -2,25 +2,63 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --background-alt: #f8fafc;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #1b2a6b;
+  --primary-dark: #131e4d;
+  --primary-light: #eef2ff;
+  --accent: #d92027;
+  --accent-dark: #b81920;
+  --line: #06c755;
+  --line-dark: #05b04b;
+  --facebook: #0866ff;
+  --facebook-dark: #0756d8;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+  --color-facebook: var(--facebook);
+  --color-facebook-dark: var(--facebook-dark);
+  --font-sans: var(--font-ibm-plex-thai), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ibm-plex-thai), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural drafting pattern for industrial image placeholders only */
+.placeholder-drafting {
+  background-color: #f1f5f9;
+  background-image: linear-gradient(
+    135deg,
+    rgba(27, 42, 107, 0.03) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(27, 42, 107, 0.03) 50%,
+    rgba(27, 42, 107, 0.03) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 24px 24px;
 }
