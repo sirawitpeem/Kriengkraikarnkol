@@ -14,9 +14,7 @@ export default function BrandLogo({
   variant = "default",
   showTagline = true,
 }: BrandLogoProps) {
-  const [logoLoaded, setLogoLoaded] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
-
   const isInverse = variant === "inverse";
 
   return (
@@ -27,22 +25,19 @@ export default function BrandLogo({
       aria-label={siteConfig.brand.name}
     >
       <div className="relative flex items-center">
-        {/* พยายามโหลด /logo.png หากวางไฟล์ใน public/logo.png แล้วจะแสดงอัตโนมัติ */}
-        {!logoFailed && (
+        {!logoFailed ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={siteConfig.brand.logoPath}
-            alt={siteConfig.brand.name}
-            onLoad={() => setLogoLoaded(true)}
+            alt={`โลโก้ ${siteConfig.brand.name}`}
+            width={48}
+            height={48}
             onError={() => setLogoFailed(true)}
-            className={`h-11 w-auto object-contain transition-opacity duration-200 ${
-              logoLoaded ? "opacity-100" : "pointer-events-none absolute opacity-0"
+            className={`h-11 w-11 shrink-0 rounded-full object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-12 sm:w-12 ${
+              isInverse ? "bg-white p-0.5 shadow-sm" : "shadow-2xs"
             }`}
           />
-        )}
-
-        {/* Fallback Emblem สไตล์โรงงานอุตสาหกรรม หากยังไม่ได้วางไฟล์ /logo.png */}
-        {!logoLoaded && (
+        ) : (
           <div
             className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-transform duration-200 group-hover:scale-[1.02] ${
               isInverse
@@ -52,7 +47,7 @@ export default function BrandLogo({
           >
             <Factory className="h-5 w-5" strokeWidth={2.1} />
             <span
-              className="absolute -bottom-1 -right-1 flex h-4 items-center rounded-xs bg-accent px-1 text-[9px] font-bold tracking-wider text-white"
+              className="absolute -right-1 -bottom-1 flex h-4 items-center rounded-xs bg-accent px-1 text-[9px] font-bold tracking-wider text-white"
               aria-hidden="true"
             >
               KK

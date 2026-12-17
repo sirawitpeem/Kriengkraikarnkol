@@ -20,14 +20,18 @@ export const siteConfig = {
     province: "จ.สุพรรณบุรี",
     postalCode: "72000",
     workingHours: "วันจันทร์ – วันเสาร์ เวลา 08:00 – 17:00 น. (หยุดวันอาทิตย์)",
-    googleMapsEmbedUrl: "", // นำลิงก์ iframe src จาก Google Maps มาวางที่นี่ได้ทันที
+    googleMapsUrl: "https://maps.app.goo.gl/6jjQHPWFHdrTyg8XA",
+    googleMapsEmbedUrl:
+      "https://www.google.com/maps?q=14.4484987,100.0052787&hl=th&z=16&output=embed",
   },
   contact: {
     // แก้ไขข้อมูลติดต่อทั้งเว็บไซต์ได้จากจุดนี้จุดเดียว
     lineOaId: "@[ใส่ไอดีไลน์]",
-    facebookMessengerUrl: "https://m.me/[ใส่ชื่อเพจ]",
-    facebookPageName: "โรงงานเกรียงไกรการกล ท่อสูบน้ำสุพรรณบุรี",
-    phone: "[ใส่เบอร์โทร]",
+    facebookPageUrl:
+      "https://www.facebook.com/kriengkraikarnkol.suphanburi?locale=th_TH",
+    facebookMessengerUrl: "https://m.me/kriengkraikarnkol.suphanburi",
+    facebookPageName: "เกรียงไกรการกล สุพรรณบุรี",
+    phone: "064-5639955",
   },
   navigation: [
     { label: "หน้าแรก", href: "/" },
